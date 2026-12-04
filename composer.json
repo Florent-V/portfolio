@@ -161,7 +161,7 @@
         "phpstan/extension-installer": "^1.4.3",
         "phpstan/phpstan": "^2.3.7",
         "phpstan/phpstan-symfony": "^2.1.1",
-        "phpunit/phpunit": "^12.5.27",
+        "phpunit/phpunit": "^13.4.6",
         "squizlabs/php_codesniffer": "^4.0.4",
         "symfony/browser-kit": "7.4.*",
         "symfony/css-selector": "7.4.*",
@@ -171,7 +171,7 @@
         "symfony/stopwatch": "7.4.*",
         "symfony/web-profiler-bundle": "7.4.*",
         "symplify/phpstan-rules": "^14.19.4",
-        "vimeo/psalm": "^6.21.4",
+        "vimeo/psalm": "^7.0.2",
         "vincentlanglet/twig-cs-fixer": "^4.1.2"
     }
 }
