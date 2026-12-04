@@ -13,27 +13,17 @@ updates:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
     cooldown:
-      default-days: 7
+      default-days: 3
       semver-major-days: 30
     # On reste sur la LTS Symfony 7.4 : pas de PR vers 8.x.
     ignore:
       - dependency-name: "symfony/*"
         update-types: ["version-update:semver-major"]
     groups:
-      # Composants Symfony contraints à « 7.4.* » (extra.symfony.require) :
-      # ils doivent bouger ensemble. Les paquets Symfony versionnés à part
-      # (UX, AI, bundles 2.x/3.x, flex, maker…) sont exclus.
-      symfony:
-        patterns: ["symfony/*"]
-        exclude-patterns:
-          - "symfony/ux-*"
-          - "symfony/ai-*"
-          - "symfony/stimulus-bundle"
-          - "symfony/webpack-encore-bundle"
-          - "symfony/monolog-bundle"
-          - "symfony/maker-bundle"
-          - "symfony/flex"
-        update-types: [minor, patch]
+      # Les groupes sont évalués dans l'ordre : un paquet va dans le premier
+      # groupe qui correspond. Les groupes spécialisés passent donc avant
+      # php-production.
+      #
       # Symfony UX : les paquets npm @symfony/ux-* sont liés en file:vendor/…,
       # la PR peut nécessiter un `npm install` pour rafraîchir package-lock.json.
       symfony-ux:
@@ -43,11 +33,13 @@ updates:
       symfony-ai:
         patterns: ["symfony/ai-*"]
         update-types: [minor, patch]
-      doctrine:
-        patterns: ["doctrine/*", "gedmo/*", "stof/*"]
+      # Tout le reste de `require` (Symfony 7.4, Doctrine, Twig…) en une PR.
+      php-production:
+        dependency-type: production
         update-types: [minor, patch]
-      minor-and-patch:
-        patterns: ["*"]
+      # `require-dev` : un lot qui casse n'affecte pas la production.
+      php-development:
+        dependency-type: development
         update-types: [minor, patch]
       major:
         patterns: ["*"]
@@ -68,7 +60,7 @@ updates:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
     cooldown:
-      default-days: 7
+      default-days: 3
       semver-major-days: 30
     groups:
       # Vue et son compilateur SFC doivent rester à la même version.
